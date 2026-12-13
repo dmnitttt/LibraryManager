@@ -7,8 +7,8 @@ public abstract class LibraryItem {
 
     public LibraryItem(int id, String title, int year){
         this.id = id;
-        this.title = title;
-        this.year = year;
+        setTitle(title);
+        setYear(year);
     }
 
     public int getId() {

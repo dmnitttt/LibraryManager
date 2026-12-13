@@ -8,8 +8,8 @@ public class Book extends LibraryItem implements Borrowable{
 
     public Book(int id, String title, int year, String author, String genre){
         super(id, title, year);
-        this.author = author;
-        this.genre = genre;
+        setAuthor(author);
+        setGenre(genre);
         this.borrowed = false;
         this.name = "";
     }
@@ -20,7 +20,7 @@ public class Book extends LibraryItem implements Borrowable{
 
     public void setAuthor(String author) {
         if(author == null || author.isEmpty()){
-            throw new IllegalArgumentException("No input");
+            throw new IllegalArgumentException("No Author input");
         }
         this.author = author;
     }
@@ -31,7 +31,7 @@ public class Book extends LibraryItem implements Borrowable{
 
     public void setGenre(String genre) {
         if(genre == null || genre.isEmpty()){
-            throw new IllegalArgumentException("No input");
+            throw new IllegalArgumentException("No Genre input");
         }
         this.genre = genre;
     }
@@ -39,7 +39,7 @@ public class Book extends LibraryItem implements Borrowable{
     @Override
     public void borrow(String name){
         if(name == null){
-            throw new IllegalArgumentException("No input");
+            throw new IllegalArgumentException("No Name input");
         }
         if(isBorrowed()){
             throw new IllegalArgumentException("No input");

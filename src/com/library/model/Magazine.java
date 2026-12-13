@@ -3,10 +3,11 @@ package com.library.model;
 public class Magazine extends LibraryItem implements Borrowable{
     private int issueNumber;
     private boolean borrowed;
+    private String name;
 
     public Magazine(int id, String name, int year, int issueNumber){
         super(id, name, year);
-        this.issueNumber = issueNumber;
+        setIssueNumber(issueNumber);
         borrowed = false;
     }
 
@@ -16,8 +17,7 @@ public class Magazine extends LibraryItem implements Borrowable{
 
     public void setIssueNumber(int issueNumber) {
         if(issueNumber <= 0){
-            System.out.println("Invalid input");
-            return;
+            throw new IllegalArgumentException("No Issue Number input");
         }
         this.issueNumber = issueNumber;
     }
@@ -25,14 +25,13 @@ public class Magazine extends LibraryItem implements Borrowable{
     @Override
     public void borrow(String name){
         if(name == null){
-            System.out.println("Invalid input");
-            return;
+            throw new IllegalArgumentException("No Name input");
         }
         if(isBorrowed()){
-            System.out.println("This magazine is not available.");
-            return;
+            throw new IllegalArgumentException("No input");
         }
         borrowed = true;
+        this.name = name;
         System.out.println(getTitle() + " is borrowed successfully!");
     }
 
@@ -43,12 +42,17 @@ public class Magazine extends LibraryItem implements Borrowable{
             return;
         }
         borrowed = false;
+        this.name = "";
         System.out.println(getTitle() + " is successfully returned!");
     }
 
     @Override
     public boolean isBorrowed(){
         return borrowed;
+    }
+
+    public String getName(){
+        return name;
     }
 
     @Override
