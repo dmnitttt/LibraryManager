@@ -1,5 +1,6 @@
 package com.library;
 
+import com.library.service.Library;
 import com.library.ui.MainFrame;
 import javax.swing.SwingUtilities;
 
