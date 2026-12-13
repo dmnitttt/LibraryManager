@@ -9,15 +9,14 @@ public class Library {
     private int id;
 
     public Library(){
-        items = new ArrayList<>();
+        items = new ArrayList<LibraryItem>();
         this.size = 0;
         this.id = 1;
     }
 
     public void add(LibraryItem item){
         if (item == null){
-            System.out.println("Invalid input");
-            return;
+            throw new IllegalArgumentException("No input");
         }
         item.setId(id++);
         id++;
@@ -48,7 +47,7 @@ public class Library {
         }
     }
 
-    public LibraryItem findItembyId(int id){
+    public LibraryItem findItemById(int id){
         for(int i = 0; i < size; i++){
             LibraryItem current = items.get(i);
             if(current.getId() == id){
@@ -83,7 +82,7 @@ public class Library {
                 }
             }
 
-            if(isFound == true){
+            if(isFound){
                 match.add(item);
             }
         }
