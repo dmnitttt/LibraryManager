@@ -3,12 +3,13 @@ package com.library.model;
 public class Book extends LibraryItem implements Borrowable{
     private String author;
     private String genre;
-    private boolean borrowed = false;
+    private boolean borrowed;
 
     public Book(int id, String title, int year, String author, String genre){
         super(id, title, year);
         this.author = author;
         this.genre = genre;
+        borrowed = false;
     }
 
     public String getAuthor() {
@@ -36,22 +37,6 @@ public class Book extends LibraryItem implements Borrowable{
     }
 
     @Override
-    public String toString() {
-        return super.toString() +
-                "author='" + author + '\'' +
-                ", genre='" + genre + '\'' +
-                '}';
-    }
-
-    @Override
-    public String getDetails(){
-        return ("Book: " + getTitle() +
-                "\nby " + getAuthor() +
-                "\nPublished on " + getYear() +
-                "\nGenre: " + getGenre());
-    }
-
-    @Override
     public void borrow(String name){
         if(name == null){
             System.out.println("Invalid input");
@@ -64,6 +49,7 @@ public class Book extends LibraryItem implements Borrowable{
         borrowed = true;
         System.out.println(getTitle() + " is borrowed successfully!");
     }
+
     @Override
     public void returnItem(){
         if(!isBorrowed()){
@@ -73,8 +59,25 @@ public class Book extends LibraryItem implements Borrowable{
         borrowed = false;
         System.out.println(getTitle() + " is successfully returned!");
     }
+
     @Override
     public boolean isBorrowed(){
         return borrowed;
+    }
+
+    @Override
+    public String toString() {
+        return getTitle() + " by " + author;
+    }
+
+    @Override
+    public String getDetails(){
+        return "BOOK INFORMATION\n"
+                + "ID: " + getId() + "\n"
+                + "Title: " + getTitle() + "\n"
+                + "Author: " + author + "\n"
+                + "Year: " + getYear() + "\n"
+                + "Genre: " + genre + "\n"
+                + "Status: " + (borrowed ? "Borrowed" : "Available");
     }
 }
