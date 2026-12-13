@@ -19,7 +19,6 @@ public class Library {
             throw new IllegalArgumentException("No input");
         }
         item.setId(id++);
-        id++;
         items.add(item);
         size++;
     }
