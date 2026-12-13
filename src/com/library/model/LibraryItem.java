@@ -16,10 +16,6 @@ public abstract class LibraryItem {
     }
 
     public void setId(int id) {
-        if(id <= 0){
-            System.out.println("Invalid input");
-            return;
-        }
         this.id = id;
     }
 
@@ -28,9 +24,8 @@ public abstract class LibraryItem {
     }
 
     public void setYear(int year) {
-        if(year <= 0 || year > 2026){
-            System.out.println("Invalid year");
-            return;
+        if(year <= 1450 || year > 2026){
+            throw new IllegalArgumentException("Year must be between 1450 and 2026.");
         }
         this.year = year;
     }
@@ -41,8 +36,7 @@ public abstract class LibraryItem {
 
     public void setTitle(String title) {
         if(title == null || title.isEmpty()){
-            System.out.println(("Invalid input"));
-            return;
+            throw new IllegalArgumentException("Title cannot be empty.");
         }
         this.title = title;
     }

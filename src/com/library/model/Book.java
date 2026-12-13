@@ -4,12 +4,14 @@ public class Book extends LibraryItem implements Borrowable{
     private String author;
     private String genre;
     private boolean borrowed;
+    private String name;
 
     public Book(int id, String title, int year, String author, String genre){
         super(id, title, year);
         this.author = author;
         this.genre = genre;
-        borrowed = false;
+        this.borrowed = false;
+        this.name = "";
     }
 
     public String getAuthor() {
@@ -18,8 +20,7 @@ public class Book extends LibraryItem implements Borrowable{
 
     public void setAuthor(String author) {
         if(author == null || author.isEmpty()){
-            System.out.println(("Invalid input"));
-            return;
+            throw new IllegalArgumentException("No input");
         }
         this.author = author;
     }
@@ -30,8 +31,7 @@ public class Book extends LibraryItem implements Borrowable{
 
     public void setGenre(String genre) {
         if(genre == null || genre.isEmpty()){
-            System.out.println(("Invalid input"));
-            return;
+            throw new IllegalArgumentException("No input");
         }
         this.genre = genre;
     }
@@ -39,30 +39,33 @@ public class Book extends LibraryItem implements Borrowable{
     @Override
     public void borrow(String name){
         if(name == null){
-            System.out.println("Invalid input");
-            return;
+            throw new IllegalArgumentException("No input");
         }
         if(isBorrowed()){
-            System.out.println("This book is not available.");
-            return;
+            throw new IllegalArgumentException("No input");
         }
-        borrowed = true;
+        this.borrowed = true;
+        this.name = name;
         System.out.println(getTitle() + " is borrowed successfully!");
     }
 
     @Override
     public void returnItem(){
         if(!isBorrowed()){
-            System.out.println("This book was not borrowed");
-            return;
+            throw new IllegalArgumentException("This book was not borrowed");
         }
         borrowed = false;
+        this.name = "";
         System.out.println(getTitle() + " is successfully returned!");
     }
 
     @Override
     public boolean isBorrowed(){
         return borrowed;
+    }
+
+    public String getName(){
+        return name;
     }
 
     @Override
