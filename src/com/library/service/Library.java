@@ -6,20 +6,29 @@ import java.util.ArrayList;
 public class Library {
     private ArrayList<LibraryItem> items;
     private int size;
+    private int id;
 
     public Library(){
         items = new ArrayList<>();
         this.size = 0;
+        this.id = 1;
     }
 
     public void add(LibraryItem item){
+        if (item == null){
+            System.out.println("Invalid input");
+            return;
+        }
+        item.setId(id++);
+        id++;
         items.add(item);
         size++;
     }
 
     public void remove(int id){
         for(int i = 0; i < size; i++){
-            if(items.get(i).getId() == id){
+            LibraryItem current = items.get(i);
+            if(current.getId() == id){
                 items.remove(i);
                 size--;
                 break;
@@ -30,15 +39,31 @@ public class Library {
 
     public void update(int id, LibraryItem item){
         for(int i = 0; i < size; i++){
-            if(items.get(i).getId() == id){
+            LibraryItem current = items.get(i);
+            if(current.getId() == id){
+                item.setId(id);
                 items.set(i, item);
                 return;
             }
         }
     }
 
+    public LibraryItem findItembyId(int id){
+        for(int i = 0; i < size; i++){
+            LibraryItem current = items.get(i);
+            if(current.getId() == id){
+                return current;
+            }
+        }
+        return null;
+    }
+
     public ArrayList<LibraryItem> getAll(){
-        return new ArrayList<>(items);
+        ArrayList<LibraryItem> copy = new ArrayList<LibraryItem>();
+        for(int i = 0; i < size; i++){
+            copy.add(items.get(i));
+        }
+        return copy;
     }
 
     public ArrayList<LibraryItem> search(String titleOrAuthor){
@@ -58,7 +83,7 @@ public class Library {
                 }
             }
 
-            if(isFound){
+            if(isFound == true){
                 match.add(item);
             }
         }
