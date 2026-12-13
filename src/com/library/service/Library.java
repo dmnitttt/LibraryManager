@@ -8,12 +8,14 @@ public class Library {
     private int size;
     private int id;
 
+    // Library Constructor
     public Library(){
         items = new ArrayList<LibraryItem>();
         this.size = 0;
         this.id = 1;
     }
 
+    // Assigns a unique ID and adds a new item to the Library
     public void add(LibraryItem item){
         if (item == null){
             throw new IllegalArgumentException("No input");
@@ -23,6 +25,7 @@ public class Library {
         size++;
     }
 
+    // Finds an item by its ID and removes it from the list
     public void remove(int id){
         for(int i = 0; i < size; i++){
             LibraryItem current = items.get(i);
@@ -35,6 +38,7 @@ public class Library {
         }
     }
 
+    // Replaces the details of an item with new information while still having the same ID
     public void update(int id, LibraryItem item){
         for(int i = 0; i < size; i++){
             LibraryItem current = items.get(i);
@@ -46,6 +50,7 @@ public class Library {
         }
     }
 
+    // Shows the item that matched the inputted ID
     public LibraryItem findItemById(int id){
         for(int i = 0; i < size; i++){
             LibraryItem current = items.get(i);
@@ -56,6 +61,7 @@ public class Library {
         return null;
     }
 
+    // Returns a copy of all items so that the main list is not edited directly
     public ArrayList<LibraryItem> getAll(){
         ArrayList<LibraryItem> copy = new ArrayList<LibraryItem>();
         for(int i = 0; i < size; i++){
@@ -64,19 +70,25 @@ public class Library {
         return copy;
     }
 
-    public ArrayList<LibraryItem> search(String titleOrAuthor){
+    // Search for items that matches the inputted title or author
+    public ArrayList<LibraryItem> search(String input){
         ArrayList<LibraryItem> match = new ArrayList<>();
 
         for(LibraryItem item : items){
             boolean isFound = false;
 
-            if(item.getTitle().equalsIgnoreCase(titleOrAuthor)){
+            String id = "" + item.getId();
+            if(id.equals(input)){
+                isFound = true;
+            }
+
+            if(item.getTitle().equalsIgnoreCase(input)){
                 isFound = true;
             }
 
             if(item instanceof Book){
                 Book book = (Book) item;
-                if(book.getAuthor().equalsIgnoreCase(titleOrAuthor)){
+                if(book.getAuthor().equalsIgnoreCase(input)){
                     isFound = true;
                 }
             }

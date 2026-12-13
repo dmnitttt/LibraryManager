@@ -96,7 +96,7 @@ public class MainFrame extends JFrame {
         JPanel searchPanel = new JPanel();
         searchPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
 
-        searchPanel.add(new JLabel("Search Title/Author:"));
+        searchPanel.add(new JLabel("Search Title/Author/ID:"));
         searchField = new JTextField(20);
         searchButton = new JButton("Search");
         resetSearchButton = new JButton("Show All");
