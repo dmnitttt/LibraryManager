@@ -18,6 +18,7 @@ import java.util.ArrayList;
 public class MainFrame extends JFrame {
     private Library library;
 
+    // Form Components
     private JComboBox<String> typeComboBox;
     private JTextField titleField;
     private JTextField authorField;
@@ -26,9 +27,11 @@ public class MainFrame extends JFrame {
     private JTextField issueField;
     private JTextField searchField;
 
+    // Table Components
     private JTable table;
     private DefaultTableModel model;
 
+    // Action Buttons
     private JButton addButton;
     private JButton editButton;
     private JButton removeButton;
@@ -47,9 +50,11 @@ public class MainFrame extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
+        // Top panel with the input form and search bar
         JPanel northPanel = new JPanel();
         northPanel.setLayout(new BorderLayout());
 
+        // Search panel
         JPanel formPanel = new JPanel();
         formPanel.setLayout(new GridLayout(6, 2));
         formPanel.setBorder(BorderFactory.createTitledBorder("Item Information"));
@@ -103,6 +108,7 @@ public class MainFrame extends JFrame {
         northPanel.add(searchPanel, BorderLayout.SOUTH);
         add(northPanel, BorderLayout.NORTH);
 
+        // Fields available depending on whether the item is a Book or a Magazine
         typeComboBox.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -112,6 +118,7 @@ public class MainFrame extends JFrame {
 
         updateFormFields();
 
+        //Center panel
         String[] columns = {
                 "ID",
                 "Type",
@@ -135,6 +142,7 @@ public class MainFrame extends JFrame {
         JScrollPane scrollPane = new JScrollPane(table);
         add(scrollPane, BorderLayout.CENTER);
 
+        // Bottom panel action buttons
         JPanel buttonPanel = new JPanel();
         buttonPanel.setLayout(new FlowLayout());
 
@@ -153,6 +161,7 @@ public class MainFrame extends JFrame {
         buttonPanel.add(clearButton);
         add(buttonPanel, BorderLayout.SOUTH);
 
+        // Button event listeners
         addButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -210,6 +219,8 @@ public class MainFrame extends JFrame {
             }
         });
 
+        // Single click loads the row info into the form
+        // Double click opens the item details
         table.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -222,6 +233,7 @@ public class MainFrame extends JFrame {
         refreshTable();
     }
 
+    // Enables the fields based on the selected type
     private void updateFormFields(){
         String selected = (String) typeComboBox.getSelectedItem();
 
@@ -236,6 +248,7 @@ public class MainFrame extends JFrame {
         }
     }
 
+    // Validate the inputs and adds the item to the library
     private void addItem(){
         String type = (String) typeComboBox.getSelectedItem();
         String title = titleField.getText().trim();
@@ -284,6 +297,7 @@ public class MainFrame extends JFrame {
         }
     }
 
+    //Update the selected item only if it is not currently being borrowed
     private void editItem(){
         int id = getSelectedId();
         if(id == -1){
@@ -344,6 +358,7 @@ public class MainFrame extends JFrame {
         }
     }
 
+    // Delete the selected item
     private void deleteItem() {
         int id = getSelectedId();
 
@@ -362,6 +377,7 @@ public class MainFrame extends JFrame {
         }
     }
 
+    // Asks for the borrower's name and changes the status to borrowed
     private void borrowItem(){
         int id = getSelectedId();
 
@@ -397,6 +413,7 @@ public class MainFrame extends JFrame {
         }
     }
 
+    // Returns the borrowed item and changes the status to Available
     private void returnItem(){
         int id = getSelectedId();
 
@@ -425,6 +442,7 @@ public class MainFrame extends JFrame {
         }
     }
 
+    // Brings back all the items from the Library into the table
     private void refreshTable(){
         model.setRowCount(0);
         ArrayList<LibraryItem> items = library.getAll();
@@ -435,6 +453,7 @@ public class MainFrame extends JFrame {
         }
     }
 
+    // Adds one LibraryItem to the row of the table
     private void addRowToTable(LibraryItem item){
         String type = "";
         String author = "N/A";
@@ -486,6 +505,7 @@ public class MainFrame extends JFrame {
         return Integer.parseInt(idString);
     }
 
+    // Fills the form with data from the selected item
     private void loadSelectedItem(){
         int id = getSelectedId();
 
@@ -515,6 +535,7 @@ public class MainFrame extends JFrame {
         }
     }
 
+    // Clears the form fields and the selected item in the table
     private void clearForm(){
         titleField.setText("");
         authorField.setText("");
@@ -528,6 +549,7 @@ public class MainFrame extends JFrame {
         updateFormFields();
     }
 
+    // Shows the matched items based on the search word in the table
     private void searchTable(){
         String keyword = searchField.getText().trim();
 
@@ -544,6 +566,7 @@ public class MainFrame extends JFrame {
         }
     }
 
+    // Shows a popup with details of the double-clicked item
     private void showDetails(){
         int id = getSelectedId();
 
