@@ -242,11 +242,11 @@ public class MainFrame extends JFrame {
         String yearText = yearField.getText().trim();
 
         if(title.equals("")){
-            JOptionPane.showMessageDialog(this, "Invalid input");
+            JOptionPane.showMessageDialog(this, "No title input");
             return;
         }
         if(yearText.equals("")){
-            JOptionPane.showMessageDialog(this, "Invalid input");
+            JOptionPane.showMessageDialog(this, "No year input");
             return;
         }
         int year = 0;
@@ -266,7 +266,7 @@ public class MainFrame extends JFrame {
             }else{
                 String issueText = issueField.getText().trim();
                 if(issueText.equals("")){
-                    JOptionPane.showMessageDialog(this, "Invalid input");
+                    JOptionPane.showMessageDialog(this, "No Issue Number input");
                     return;
                 }
                 int issueNumber = Integer.parseInt(issueText);
@@ -278,7 +278,7 @@ public class MainFrame extends JFrame {
             clearForm();
             JOptionPane.showMessageDialog(this, "Item Added!");
         } catch (NumberFormatException e){
-            JOptionPane.showMessageDialog(this, "Issue number should be a number");
+            JOptionPane.showMessageDialog(this, "Issue Number should be a number");
         } catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(this, e.getMessage());
         }
@@ -305,7 +305,7 @@ public class MainFrame extends JFrame {
         String yearText = yearField.getText().trim();
 
         if(title.equals("") || yearText.equals("")){
-            JOptionPane.showMessageDialog(this, "Invalid input");
+            JOptionPane.showMessageDialog(this, "No Title input");
             return;
         }
 
@@ -326,7 +326,7 @@ public class MainFrame extends JFrame {
             }else{
                 String issueText = issueField.getText().trim();
                 if(issueText.equals("")){
-                    JOptionPane.showMessageDialog(this, "Invalid input");
+                    JOptionPane.showMessageDialog(this, "No issueText input");
                     return;
                 }
                 int issueNumber = Integer.parseInt(issueText);
@@ -381,7 +381,7 @@ public class MainFrame extends JFrame {
 
             String name = JOptionPane.showInputDialog(this, "Enter borrower's name:");
             if(name == null || name.trim().equals("")){
-                JOptionPane.showMessageDialog(this, "Invalid input");
+                JOptionPane.showMessageDialog(this, "No Name input");
                 return;
             }
 
@@ -449,7 +449,7 @@ public class MainFrame extends JFrame {
             genre = book.getGenre();
 
             if (book.isBorrowed() == true){
-                status = "Borrowed";
+                status = "Borrowed (" + book.getName() + ")";
             }else{
                 status = "Available";
             }
